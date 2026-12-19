@@ -1,16 +1,17 @@
-## Hi there 👋
+# Arman Moshasha
 
-<!--
-**ArmanMoshasha/ArmanMoshasha** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Bioinformatics, computational biology, and data science.
 
-Here are some ideas to get you started:
+## Selected projects
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### [BLAST Sequence Search](https://github.com/ArmanMoshasha/BlastApp)
+
+A Streamlit app for submitting DNA or protein sequences to NCBI BLAST and exploring sequence alignments.
+
+### [Plant Disease Machine Learning Modeling](https://github.com/ArmanMoshasha/Plant_Disease_Machine_Learning_Modeling)
+
+An exploration of environmental and ecological factors in plant disease incidence using data visualization, regression, tree-based models, neural networks, and clustering.
+
+## Explore and connect
+
+Browse [all repositories](https://github.com/ArmanMoshasha?tab=repositories) or reach out through [GitHub](https://github.com/ArmanMoshasha).
