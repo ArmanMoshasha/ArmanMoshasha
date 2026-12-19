@@ -2,12 +2,26 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Arman Moshasha's professional portfolio featuring
+          bioinformatics, computational biology, data science,
+          laboratory operations, and scientific project management.">
+
+    <meta name="author" content="Arman Moshasha">
 
     <title>Arman Moshasha | Bioinformatics</title>
 
     <style>
+
+        /* ================================
+           COLOR PALETTE
+        ================================= */
 
         :root {
             --background: #0b1220;
@@ -18,8 +32,15 @@
             --border: #253450;
         }
 
+        /* ================================
+           GLOBAL STYLING
+        ================================= */
+
         * {
             box-sizing: border-box;
+        }
+
+        html {
             scroll-behavior: smooth;
         }
 
@@ -31,7 +52,19 @@
             line-height: 1.7;
         }
 
-        /* Navigation */
+        ::selection {
+            background: var(--accent);
+            color: var(--background);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
+        }
+
+        /* ================================
+           NAVIGATION
+        ================================= */
 
         nav {
             position: sticky;
@@ -55,13 +88,15 @@
 
         .logo {
             color: var(--accent);
-            font-size: 22px;
+            font-size: 23px;
             font-weight: bold;
             letter-spacing: 2px;
+            text-decoration: none;
         }
 
         .nav-links {
             display: flex;
+            align-items: center;
             gap: 25px;
             flex-wrap: wrap;
         }
@@ -70,14 +105,28 @@
             text-decoration: none;
             color: var(--secondary);
             font-size: 14px;
-            transition: 0.3s;
+            transition: color 0.3s;
         }
 
         .nav-links a:hover {
             color: var(--accent);
         }
 
-        /* Main Layout */
+        .nav-links .nav-resume {
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 6px 15px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .nav-links .nav-resume:hover {
+            background: rgba(94, 234, 212, 0.12);
+        }
+
+        /* ================================
+           MAIN LAYOUT
+        ================================= */
 
         main {
             max-width: 1050px;
@@ -90,10 +139,12 @@
             scroll-margin-top: 100px;
         }
 
-        /* Introduction */
+        /* ================================
+           HOMEPAGE
+        ================================= */
 
         .hero {
-            min-height: 65vh;
+            min-height: 70vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -101,8 +152,8 @@
 
         .intro {
             color: var(--accent);
-            font-size: 17px;
-            letter-spacing: 2px;
+            font-size: 15px;
+            letter-spacing: 3px;
             margin-bottom: 5px;
         }
 
@@ -129,6 +180,16 @@
             color: var(--accent);
             font-size: 29px;
             margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        h2::after {
+            content: "";
+            height: 1px;
+            background: var(--border);
+            flex: 1;
         }
 
         h3 {
@@ -141,7 +202,9 @@
             color: var(--secondary);
         }
 
-        /* Buttons */
+        /* ================================
+           BUTTONS
+        ================================= */
 
         .buttons {
             display: flex;
@@ -151,7 +214,10 @@
         }
 
         .button {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             padding: 12px 24px;
             border: 1px solid var(--accent);
             border-radius: 7px;
@@ -174,9 +240,17 @@
 
         .primary:hover {
             background: #99f6e4;
+            box-shadow: 0 5px 20px rgba(94, 234, 212, 0.15);
         }
 
-        /* Cards */
+        .download-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ================================
+           CONTENT CARDS
+        ================================= */
 
         .card {
             background: var(--card);
@@ -190,6 +264,7 @@
         .card:hover {
             transform: translateY(-4px);
             border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
         }
 
         .card p:last-child {
@@ -204,7 +279,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
 
@@ -212,7 +287,9 @@
             margin-bottom: 0;
         }
 
-        /* Technical Skills */
+        /* ================================
+           TECHNICAL SKILLS
+        ================================= */
 
         .skills {
             display: flex;
@@ -228,9 +305,17 @@
             color: var(--accent);
             font-size: 14px;
             border: 1px solid rgba(94, 234, 212, 0.15);
+            transition: 0.3s;
         }
 
-        /* Experience */
+        .skill:hover {
+            background: rgba(94, 234, 212, 0.18);
+            border-color: var(--accent);
+        }
+
+        /* ================================
+           EXPERIENCE
+        ================================= */
 
         ul {
             padding-left: 20px;
@@ -245,28 +330,62 @@
             color: var(--accent);
         }
 
-        /* Project Labels */
+        /* ================================
+           PROJECTS
+        ================================= */
 
         .project-label {
             color: var(--accent);
             font-size: 13px;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             margin-top: 0;
         }
 
-        /* Contact */
+        /* ================================
+           EDUCATION
+        ================================= */
+
+        .gpa {
+            display: inline-block;
+            color: var(--accent);
+            background: rgba(94, 234, 212, 0.08);
+            border: 1px solid rgba(94, 234, 212, 0.15);
+            padding: 5px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* ================================
+           CONTACT
+        ================================= */
 
         .contact {
             text-align: center;
-            padding: 80px 0;
+            padding: 90px 0;
+        }
+
+        .contact h2 {
+            display: block;
+        }
+
+        .contact h2::after {
+            display: none;
+        }
+
+        .contact p {
+            max-width: 650px;
+            margin: 15px auto;
         }
 
         .contact .buttons {
             justify-content: center;
         }
 
-        /* Footer */
+        /* ================================
+           FOOTER
+        ================================= */
 
         footer {
             text-align: center;
@@ -276,9 +395,16 @@
             border-top: 1px solid var(--border);
         }
 
-        /* Mobile Layout */
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
 
-        @media (max-width: 750px) {
+        /* ================================
+           MOBILE RESPONSIVENESS
+        ================================= */
+
+        @media (max-width: 850px) {
 
             .grid {
                 grid-template-columns: 1fr;
@@ -304,7 +430,7 @@
 
             section {
                 padding: 35px 0;
-                scroll-margin-top: 150px;
+                scroll-margin-top: 160px;
             }
 
             .hero {
@@ -314,47 +440,109 @@
             .card {
                 padding: 22px;
             }
+
+            h2 {
+                font-size: 25px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .buttons {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            .description {
+                font-size: 16px;
+            }
+
+            .contact {
+                padding: 60px 0;
+            }
+
         }
 
         @media (prefers-reduced-motion: reduce) {
-            * {
+
+            html {
                 scroll-behavior: auto;
-                transition: none !important;
             }
+
+            * {
+                transition: none !important;
+                transform: none !important;
+            }
+
         }
 
     </style>
+
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- ================================
+         NAVIGATION
+    ================================= -->
 
-    <nav>
+    <nav aria-label="Main navigation">
+
         <div class="navbar">
 
-            <div class="logo">AM.</div>
+            <a href="#home" class="logo">AM.</a>
 
             <div class="nav-links">
+
                 <a href="#home">Home</a>
+
                 <a href="#about">About</a>
+
                 <a href="#skills">Skills</a>
+
                 <a href="#experience">Experience</a>
+
                 <a href="#projects">Projects</a>
+
                 <a href="#education">Education</a>
+
                 <a href="#contact">Contact</a>
+
+                <a href="Arman_Moshasha_Resume.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="nav-resume">
+                    Résumé
+                </a>
+
             </div>
 
         </div>
+
     </nav>
 
     <main>
 
-        <!-- HOME -->
+        <!-- ================================
+             HOME
+        ================================= -->
 
         <section id="home" class="hero">
 
-            <div class="intro">PORTFOLIO</div>
+            <div class="intro">PROFESSIONAL PORTFOLIO</div>
 
             <h1>Arman Moshasha</h1>
 
@@ -363,11 +551,13 @@
             </div>
 
             <p class="description">
+
                 Bioinformatics graduate with a background in cellular
                 and molecular biology, laboratory operations, and
                 project management. Interested in applying
                 computational methods and artificial intelligence
                 to advance scientific research and discovery.
+
             </p>
 
             <div class="buttons">
@@ -376,11 +566,44 @@
                     View Projects
                 </a>
 
+                <a href="Arman_Moshasha_Resume.pdf"
+                   download="Arman_Moshasha_Resume.pdf"
+                   class="button">
+
+                    <svg class="download-icon"
+                         xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M12 3v12"></path>
+
+                        <path d="M7 10l5 5 5-5"></path>
+
+                        <path d="M4 17v3h16v-3"></path>
+
+                    </svg>
+
+                    Download Résumé
+
+                </a>
+
                 <a href="https://github.com/ArmanMoshasha"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="button">
                     GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/in/arman-moshasha-860272295/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button">
+                    LinkedIn
                 </a>
 
                 <a href="#contact" class="button">
@@ -391,7 +614,9 @@
 
         </section>
 
-        <!-- ABOUT -->
+        <!-- ================================
+             ABOUT ME
+        ================================= -->
 
         <section id="about">
 
@@ -400,13 +625,16 @@
             <div class="card">
 
                 <p>
+
                     I recently completed my Master of Science in
                     Bioinformatics at Hood College, building upon
                     my undergraduate education in Cellular and
                     Molecular Biology at Towson University.
+
                 </p>
 
                 <p>
+
                     My interests lie at the intersection of biology,
                     technology, and data science. I am particularly
                     interested in how computational approaches,
@@ -414,27 +642,44 @@
                     can improve our understanding of complex
                     biological systems and accelerate scientific
                     discovery.
+
                 </p>
 
                 <p>
+
                     My professional background includes laboratory
                     operations, project management, client relations,
                     and leadership. These experiences have shaped
                     my approach to problem-solving, communication,
                     and interdisciplinary collaboration.
+
                 </p>
 
                 <p>
-                    I am motivated by the opportunity to contribute
-                    to scientific advancements that improve human
-                    health and benefit future generations.
+
+                    I am naturally curious and enjoy understanding
+                    how complex systems work, identifying patterns,
+                    and exploring new approaches to solving
+                    scientific and operational challenges.
+
+                </p>
+
+                <p>
+
+                    Ultimately, I am motivated by the opportunity
+                    to contribute to the advancement of scientific
+                    knowledge and the development of solutions
+                    that benefit future generations.
+
                 </p>
 
             </div>
 
         </section>
 
-        <!-- TECHNICAL SKILLS -->
+        <!-- ================================
+             TECHNICAL SKILLS
+        ================================= -->
 
         <section id="skills">
 
@@ -447,11 +692,17 @@
                     <h3>Programming & Data Analysis</h3>
 
                     <div class="skills">
+
                         <span class="skill">Python</span>
+
                         <span class="skill">R</span>
+
                         <span class="skill">SQL</span>
+
                         <span class="skill">Data Visualization</span>
+
                         <span class="skill">Statistical Analysis</span>
+
                     </div>
 
                 </div>
@@ -461,12 +712,21 @@
                     <h3>Bioinformatics</h3>
 
                     <div class="skills">
+
                         <span class="skill">BLAST</span>
+
+                        <span class="skill">BLASTp</span>
+
                         <span class="skill">NCBI</span>
+
                         <span class="skill">Sequence Analysis</span>
+
                         <span class="skill">Genomics</span>
+
                         <span class="skill">Protein Analysis</span>
+
                         <span class="skill">Biological Databases</span>
+
                     </div>
 
                 </div>
@@ -476,11 +736,21 @@
                     <h3>Laboratory & Research</h3>
 
                     <div class="skills">
+
                         <span class="skill">Molecular Biology</span>
+
                         <span class="skill">Microbiology</span>
+
+                        <span class="skill">Food Microbiology</span>
+
                         <span class="skill">Sample Management</span>
+
                         <span class="skill">Scientific Literature</span>
+
                         <span class="skill">Research Documentation</span>
+
+                        <span class="skill">Chain of Custody</span>
+
                     </div>
 
                 </div>
@@ -490,12 +760,23 @@
                     <h3>Software & Professional Skills</h3>
 
                     <div class="skills">
+
                         <span class="skill">GitHub</span>
+
                         <span class="skill">VS Code</span>
+
+                        <span class="skill">GitHub Copilot</span>
+
                         <span class="skill">Microsoft Excel</span>
+
+                        <span class="skill">Microsoft Office</span>
+
                         <span class="skill">Project Management</span>
+
                         <span class="skill">Client Relations</span>
+
                         <span class="skill">AI-Assisted Workflows</span>
+
                     </div>
 
                 </div>
@@ -504,7 +785,9 @@
 
         </section>
 
-        <!-- EXPERIENCE -->
+        <!-- ================================
+             PROFESSIONAL EXPERIENCE
+        ================================= -->
 
         <section id="experience">
 
@@ -514,7 +797,9 @@
 
                 <h3>Project Management & Laboratory Operations</h3>
 
-                <p class="organization">Microbac Laboratories</p>
+                <p class="organization">
+                    Microbac Laboratories
+                </p>
 
                 <ul>
 
@@ -537,15 +822,22 @@
                     </li>
 
                     <li>
+                        Reviewed sample documentation and
+                        communicated with clients to clarify
+                        testing requirements and resolve
+                        discrepancies.
+                    </li>
+
+                    <li>
                         Provided supplemental laboratory support
                         by conducting food microbiology analyses
                         during staffing shortages.
                     </li>
 
                     <li>
-                        Worked with internal departments to resolve
-                        operational challenges and address client
-                        testing requirements.
+                        Collaborated with internal departments
+                        to resolve operational challenges and
+                        accommodate client testing requirements.
                     </li>
 
                 </ul>
@@ -554,9 +846,11 @@
 
             <div class="card">
 
-                <h3>Sales Management</h3>
+                <h3>Sales Manager</h3>
 
-                <p class="organization">Automotive Industry</p>
+                <p class="organization">
+                    Automotive Industry
+                </p>
 
                 <ul>
 
@@ -567,8 +861,16 @@
                     </li>
 
                     <li>
-                        Developed communication, negotiation,
-                        and customer relationship management skills.
+                        Applied consultative sales strategies
+                        to identify customer needs and recommend
+                        appropriate solutions.
+                    </li>
+
+                    <li>
+                        Maintained sales and financing documentation
+                        and followed up after purchases to resolve
+                        questions and strengthen customer
+                        relationships.
                     </li>
 
                 </ul>
@@ -579,18 +881,27 @@
 
                 <h3>Sous Chef</h3>
 
-                <p class="organization">Hospitality Industry</p>
+                <p class="organization">
+                    Hospitality Industry
+                </p>
 
                 <ul>
 
                     <li>
-                        Supported kitchen management, staff training,
-                        menu planning, and daily operations.
+                        Supported kitchen management, staff
+                        supervision, menu planning, and
+                        daily operations.
                     </li>
 
                     <li>
-                        Coordinated personnel and maintained quality
-                        standards in a rigorous, fast-paced environment.
+                        Coordinated personnel and maintained
+                        quality standards in a rigorous,
+                        fast-paced environment.
+                    </li>
+
+                    <li>
+                        Trained staff and reinforced kitchen
+                        safety and sanitation procedures.
                     </li>
 
                 </ul>
@@ -599,7 +910,9 @@
 
         </section>
 
-        <!-- PROJECTS -->
+        <!-- ================================
+             FEATURED PROJECTS
+        ================================= -->
 
         <section id="projects">
 
@@ -614,32 +927,52 @@
                 <h3>Bioinformatics Discovery Platform</h3>
 
                 <p>
+
                     Contributed to the development of a
                     bioinformatics platform focused on organizing,
                     retrieving, and analyzing biological data
                     to support scientific research.
+
                 </p>
 
                 <p>
-                    Project responsibilities included biological
-                    database development, sequence analysis,
-                    computational workflow planning, and
-                    technical documentation.
+
+                    The project involved integrating biological
+                    information into structured databases and
+                    exploring computational approaches to
+                    biological data analysis.
+
+                </p>
+
+                <p>
+
+                    Responsibilities included biological database
+                    development, sequence analysis, computational
+                    workflow planning, and technical documentation.
+
                 </p>
 
                 <div class="skills">
+
                     <span class="skill">Python</span>
+
                     <span class="skill">SQL</span>
+
                     <span class="skill">BLASTp</span>
+
                     <span class="skill">Database Development</span>
+
                     <span class="skill">Bioinformatics</span>
+
                 </div>
 
             </div>
 
         </section>
 
-        <!-- EDUCATION -->
+        <!-- ================================
+             EDUCATION
+        ================================= -->
 
         <section id="education">
 
@@ -649,11 +982,17 @@
 
                 <h3>Master of Science in Bioinformatics</h3>
 
-                <p class="organization">Hood College</p>
+                <p class="organization">
+                    Hood College
+                </p>
 
-                <p>Frederick, Maryland | December 2026</p>
+                <p>
+                    Frederick, Maryland | December 2026
+                </p>
 
-                <p>GPA: 3.63 / 4.00</p>
+                <span class="gpa">
+                    GPA: 3.63 / 4.00
+                </span>
 
             </div>
 
@@ -663,49 +1002,93 @@
                     Bachelor of Science in Cellular and Molecular Biology
                 </h3>
 
-                <p class="organization">Towson University</p>
+                <p class="organization">
+                    Towson University
+                </p>
 
-                <p>Towson, Maryland</p>
+                <p>
+                    Towson, Maryland
+                </p>
 
             </div>
 
         </section>
 
-<!-- CONTACT -->
+        <!-- ================================
+             CONTACT
+        ================================= -->
 
-<section id="contact" class="contact">
+        <section id="contact" class="contact">
 
-    <h2>06. Get In Touch</h2>
+            <h2>06. Get In Touch</h2>
 
-    <p>
-        I am currently exploring opportunities in
-        bioinformatics, computational biology, data science,
-        and scientific project management.
-    </p>
+            <p>
 
-    <p>Maryland, United States</p>
+                I am currently exploring opportunities in
+                bioinformatics, computational biology, data science,
+                biotechnology, and scientific project management.
 
-    <div class="buttons">
+            </p>
 
-        <a href="https://github.com/ArmanMoshasha"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="button">
-            GitHub
-        </a>
+            <p>
 
-        <a href="https://www.linkedin.com/in/arman-moshasha-860272295/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="button">
-            LinkedIn
-        </a>
+                I welcome opportunities to connect with researchers,
+                industry professionals, and organizations working
+                toward advancements in science and technology.
 
-        <a href="mailto:Armanmoshasha@gmail.com"
-           class="button primary">
-            Email Me
-        </a>
+            </p>
 
-    </div>
+            <p>Maryland, United States</p>
 
-</section>
+            <div class="buttons">
+
+                <a href="https://github.com/ArmanMoshasha"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button">
+                    GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/in/arman-moshasha-860272295/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button">
+                    LinkedIn
+                </a>
+
+                <a href="Arman_Moshasha_Resume.pdf"
+                   download="Arman_Moshasha_Resume.pdf"
+                   class="button">
+                    Download Résumé
+                </a>
+
+                <a href="mailto:Armanmoshasha@gmail.com"
+                   class="button primary">
+                    Email Me
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ================================
+         FOOTER
+    ================================= -->
+
+    <footer>
+
+        <div>
+            &copy; 2026 Arman Moshasha
+        </div>
+
+        <div>
+            <a href="#home">Back to top ↑</a>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
