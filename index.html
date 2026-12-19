@@ -9,9 +9,9 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="Arman Moshasha's professional portfolio featuring
+          content="Arman Moshasha's professional portfolio in
           bioinformatics, computational biology, data science,
-          laboratory operations, and scientific project management.">
+          and scientific project management.">
 
     <meta name="author" content="Arman Moshasha">
 
@@ -57,7 +57,8 @@
             color: var(--background);
         }
 
-        a:focus-visible {
+        a:focus-visible,
+        button:focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 5px;
         }
@@ -76,7 +77,7 @@
         }
 
         .navbar {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: auto;
             padding: 20px 30px;
             display: flex;
@@ -129,7 +130,7 @@
         ================================= */
 
         main {
-            max-width: 1050px;
+            max-width: 1150px;
             margin: auto;
             padding: 0 30px;
         }
@@ -144,21 +145,28 @@
         ================================= */
 
         .hero {
-            min-height: 70vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            min-height: 78vh;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            min-width: 0;
         }
 
         .intro {
             color: var(--accent);
-            font-size: 15px;
+            font-size: 14px;
             letter-spacing: 3px;
             margin-bottom: 5px;
         }
 
         h1 {
-            font-size: clamp(42px, 7vw, 76px);
+            font-size: clamp(42px, 5.5vw, 72px);
             line-height: 1.15;
             margin: 15px 0;
             letter-spacing: -2px;
@@ -166,12 +174,12 @@
 
         .subtitle {
             color: var(--secondary);
-            font-size: clamp(19px, 3vw, 28px);
+            font-size: clamp(18px, 2vw, 24px);
             margin: 0 0 20px;
         }
 
         .description {
-            max-width: 720px;
+            max-width: 650px;
             color: var(--secondary);
             font-size: 17px;
         }
@@ -203,13 +211,66 @@
         }
 
         /* ================================
+           DNA ANIMATION
+        ================================= */
+
+        .dna-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            min-width: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dna-container::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 90%;
+            background: radial-gradient(
+                ellipse,
+                rgba(45, 212, 191, 0.065),
+                transparent 70%
+            );
+            pointer-events: none;
+        }
+
+        #dnaCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            position: relative;
+        }
+
+        .animation-toggle {
+            position: absolute;
+            bottom: 0;
+            right: 8px;
+            border: 1px solid var(--border);
+            background: var(--background);
+            color: var(--secondary);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .animation-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ================================
            BUTTONS
         ================================= */
 
         .buttons {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 13px;
             margin-top: 25px;
         }
 
@@ -218,7 +279,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 12px 24px;
+            padding: 12px 20px;
             border: 1px solid var(--accent);
             border-radius: 7px;
             color: var(--accent);
@@ -404,7 +465,20 @@
            MOBILE RESPONSIVENESS
         ================================= */
 
-        @media (max-width: 850px) {
+        @media (max-width: 900px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                gap: 10px;
+                padding-top: 75px;
+            }
+
+            .dna-container {
+                height: 350px;
+                max-width: 450px;
+                margin: auto;
+            }
 
             .grid {
                 grid-template-columns: 1fr;
@@ -430,11 +504,7 @@
 
             section {
                 padding: 35px 0;
-                scroll-margin-top: 160px;
-            }
-
-            .hero {
-                min-height: 60vh;
+                scroll-margin-top: 170px;
             }
 
             .card {
@@ -474,6 +544,10 @@
                 padding: 60px 0;
             }
 
+            .dna-container {
+                height: 300px;
+            }
+
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -508,17 +582,11 @@
             <div class="nav-links">
 
                 <a href="#home">Home</a>
-
                 <a href="#about">About</a>
-
                 <a href="#skills">Skills</a>
-
                 <a href="#experience">Experience</a>
-
                 <a href="#projects">Projects</a>
-
                 <a href="#education">Education</a>
-
                 <a href="#contact">Contact</a>
 
                 <a href="Arman_Moshasha_Resume.pdf"
@@ -537,78 +605,99 @@
     <main>
 
         <!-- ================================
-             HOME
+             HOMEPAGE
         ================================= -->
 
         <section id="home" class="hero">
 
-            <div class="intro">PROFESSIONAL PORTFOLIO</div>
+            <div class="hero-content">
 
-            <h1>Arman Moshasha</h1>
+                <div class="intro">
+                    PROFESSIONAL PORTFOLIO
+                </div>
 
-            <div class="subtitle">
-                Bioinformatics | Computational Biology | Data Science
+                <h1>Arman Moshasha</h1>
+
+                <div class="subtitle">
+                    Bioinformatics | Computational Biology | Data Science
+                </div>
+
+                <p class="description">
+
+                    Bioinformatics graduate with a background in
+                    cellular and molecular biology, laboratory
+                    operations, and project management. Interested
+                    in applying computational methods and artificial
+                    intelligence to advance scientific research
+                    and discovery.
+
+                </p>
+
+                <div class="buttons">
+
+                    <a href="#projects" class="button primary">
+                        View Projects
+                    </a>
+
+                    <a href="Arman_Moshasha_Resume.pdf"
+                       download="Arman_Moshasha_Resume.pdf"
+                       class="button">
+
+                        <svg class="download-icon"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <path d="M12 3v12"></path>
+                            <path d="M7 10l5 5 5-5"></path>
+                            <path d="M4 17v3h16v-3"></path>
+
+                        </svg>
+
+                        Download Résumé
+
+                    </a>
+
+                    <a href="https://github.com/ArmanMoshasha"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="button">
+                        GitHub
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/arman-moshasha-860272295/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="button">
+                        LinkedIn
+                    </a>
+
+                    <a href="#contact" class="button">
+                        Contact Me
+                    </a>
+
+                </div>
+
             </div>
 
-            <p class="description">
+            <!-- ROTATING DNA DOUBLE HELIX -->
 
-                Bioinformatics graduate with a background in cellular
-                and molecular biology, laboratory operations, and
-                project management. Interested in applying
-                computational methods and artificial intelligence
-                to advance scientific research and discovery.
+            <div class="dna-container">
 
-            </p>
+                <canvas id="dnaCanvas"
+                        aria-hidden="true">
+                </canvas>
 
-            <div class="buttons">
-
-                <a href="#projects" class="button primary">
-                    View Projects
-                </a>
-
-                <a href="Arman_Moshasha_Resume.pdf"
-                   download="Arman_Moshasha_Resume.pdf"
-                   class="button">
-
-                    <svg class="download-icon"
-                         xmlns="http://www.w3.org/2000/svg"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         aria-hidden="true">
-
-                        <path d="M12 3v12"></path>
-
-                        <path d="M7 10l5 5 5-5"></path>
-
-                        <path d="M4 17v3h16v-3"></path>
-
-                    </svg>
-
-                    Download Résumé
-
-                </a>
-
-                <a href="https://github.com/ArmanMoshasha"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="button">
-                    GitHub
-                </a>
-
-                <a href="https://www.linkedin.com/in/arman-moshasha-860272295/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="button">
-                    LinkedIn
-                </a>
-
-                <a href="#contact" class="button">
-                    Contact Me
-                </a>
+                <button id="animationToggle"
+                        class="animation-toggle"
+                        type="button">
+                    Pause animation
+                </button>
 
             </div>
 
@@ -694,13 +783,9 @@
                     <div class="skills">
 
                         <span class="skill">Python</span>
-
                         <span class="skill">R</span>
-
                         <span class="skill">SQL</span>
-
                         <span class="skill">Data Visualization</span>
-
                         <span class="skill">Statistical Analysis</span>
 
                     </div>
@@ -714,17 +799,11 @@
                     <div class="skills">
 
                         <span class="skill">BLAST</span>
-
                         <span class="skill">BLASTp</span>
-
                         <span class="skill">NCBI</span>
-
                         <span class="skill">Sequence Analysis</span>
-
                         <span class="skill">Genomics</span>
-
                         <span class="skill">Protein Analysis</span>
-
                         <span class="skill">Biological Databases</span>
 
                     </div>
@@ -738,17 +817,11 @@
                     <div class="skills">
 
                         <span class="skill">Molecular Biology</span>
-
                         <span class="skill">Microbiology</span>
-
                         <span class="skill">Food Microbiology</span>
-
                         <span class="skill">Sample Management</span>
-
                         <span class="skill">Scientific Literature</span>
-
                         <span class="skill">Research Documentation</span>
-
                         <span class="skill">Chain of Custody</span>
 
                     </div>
@@ -762,19 +835,12 @@
                     <div class="skills">
 
                         <span class="skill">GitHub</span>
-
                         <span class="skill">VS Code</span>
-
                         <span class="skill">GitHub Copilot</span>
-
                         <span class="skill">Microsoft Excel</span>
-
                         <span class="skill">Microsoft Office</span>
-
                         <span class="skill">Project Management</span>
-
                         <span class="skill">Client Relations</span>
-
                         <span class="skill">AI-Assisted Workflows</span>
 
                     </div>
@@ -955,13 +1021,9 @@
                 <div class="skills">
 
                     <span class="skill">Python</span>
-
                     <span class="skill">SQL</span>
-
                     <span class="skill">BLASTp</span>
-
                     <span class="skill">Database Development</span>
-
                     <span class="skill">Bioinformatics</span>
 
                 </div>
@@ -1088,6 +1150,547 @@
         </div>
 
     </footer>
+
+    <!-- ================================
+         3D DNA ANIMATION ENGINE
+    ================================= -->
+
+    <script>
+
+        (() => {
+
+            const canvas = document.getElementById("dnaCanvas");
+            const ctx = canvas.getContext("2d");
+            const toggle = document.getElementById("animationToggle");
+
+            if (!ctx) {
+                toggle.hidden = true;
+                return;
+            }
+
+            let width = 0;
+            let height = 0;
+            let rotation = 0.4;
+            let lastTime = null;
+            let frameId = null;
+            let visible = true;
+
+            const motionPreference = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            );
+
+            let paused = motionPreference.matches;
+
+            // Animation settings
+
+            const rotationSpeed = 0.32;
+            const basePairCount = 29;
+            const pairsPerTurn = 10.5;
+            const tilt = 0.25;
+
+            const strandColors = [
+                [94, 234, 212],
+                [96, 165, 200]
+            ];
+
+            const baseColors = [
+                [45, 212, 191],
+                [125, 211, 252],
+                [153, 246, 228],
+                [129, 140, 248]
+            ];
+
+            // Deterministic decorative base-pair pattern
+
+            const pattern = [
+                0, 2, 1, 3, 2, 0, 3, 1, 2, 3,
+                0, 1, 3, 2, 0, 2, 1, 0, 3, 1,
+                2, 0, 1, 3, 2, 1, 0, 2, 3
+            ];
+
+            function resizeCanvas() {
+
+                const rect = canvas.getBoundingClientRect();
+
+                const dpr = Math.min(
+                    window.devicePixelRatio || 1,
+                    2
+                );
+
+                width = rect.width;
+                height = rect.height;
+
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                drawDNA();
+
+            }
+
+            function rgba(color, alpha) {
+
+                return `rgba(${color[0]}, ${color[1]},
+                    ${color[2]}, ${alpha})`;
+
+            }
+
+            function mix(a, b, t) {
+
+                return {
+                    x: a.x + (b.x - a.x) * t,
+                    y: a.y + (b.y - a.y) * t,
+                    z: a.z + (b.z - a.z) * t
+                };
+
+            }
+
+            function drawDNA() {
+
+                ctx.clearRect(0, 0, width, height);
+
+                if (width < 1 || height < 1) return;
+
+                const centerX = width / 2;
+                const centerY = height / 2 - 8;
+
+                const radius = Math.min(
+                    width * 0.22,
+                    height * 0.145
+                );
+
+                const length = height * 0.82;
+                const focalLength = height * 2.7;
+
+                const objects = [];
+
+                // Create a 3D point along either backbone
+
+                function helixPoint(index, strand) {
+
+                    const angle =
+                        (index / pairsPerTurn) * Math.PI * 2
+                        + rotation
+                        + strand * Math.PI;
+
+                    return {
+
+                        x: Math.cos(angle) * radius,
+
+                        y: (
+                            index / (basePairCount - 1) - 0.5
+                        ) * length,
+
+                        z: Math.sin(angle) * radius
+
+                    };
+
+                }
+
+                // Project 3D coordinates onto the canvas
+
+                function project(point) {
+
+                    const perspective =
+                        focalLength / (focalLength - point.z);
+
+                    const x =
+                        point.x * Math.cos(tilt)
+                        - point.y * Math.sin(tilt);
+
+                    const y =
+                        point.x * Math.sin(tilt)
+                        + point.y * Math.cos(tilt);
+
+                    return {
+
+                        x: centerX + x * perspective,
+                        y: centerY + y * perspective,
+                        scale: perspective
+
+                    };
+
+                }
+
+                function addLine(a, b, color, thickness, opacity) {
+
+                    objects.push({
+
+                        type: "line",
+                        a,
+                        b,
+                        color,
+                        thickness,
+                        opacity,
+                        z: (a.z + b.z) / 2
+
+                    });
+
+                }
+
+                function addSphere(point, color, size) {
+
+                    objects.push({
+
+                        type: "sphere",
+                        point,
+                        color,
+                        size,
+                        z: point.z
+
+                    });
+
+                }
+
+                const unit = Math.min(
+                    width / 380,
+                    height / 460
+                );
+
+                // Construct smooth DNA backbones
+
+                const subdivisions = 7;
+
+                for (let strand = 0; strand < 2; strand++) {
+
+                    for (
+                        let i = 0;
+                        i < (basePairCount - 1) * subdivisions;
+                        i++
+                    ) {
+
+                        const current =
+                            helixPoint(i / subdivisions, strand);
+
+                        const next =
+                            helixPoint((i + 1) / subdivisions, strand);
+
+                        addLine(
+                            current,
+                            next,
+                            strandColors[strand],
+                            3.2 * unit,
+                            0.95
+                        );
+
+                    }
+
+                }
+
+                // Construct base pairs and backbone nodes
+
+                for (let i = 0; i < basePairCount; i++) {
+
+                    const a = helixPoint(i, 0);
+                    const b = helixPoint(i, 1);
+
+                    const colorIndex = pattern[i];
+
+                    const complementaryIndex =
+                        [1, 0, 3, 2][colorIndex];
+
+                    const segments = 12;
+
+                    for (let j = 0; j < segments; j++) {
+
+                        const start = mix(a, b, j / segments);
+
+                        const end = mix(
+                            a,
+                            b,
+                            (j + 1) / segments
+                        );
+
+                        const color = j < segments / 2
+                            ? baseColors[colorIndex]
+                            : baseColors[complementaryIndex];
+
+                        addLine(
+                            start,
+                            end,
+                            color,
+                            2.1 * unit,
+                            0.72
+                        );
+
+                    }
+
+                    addSphere(
+                        a,
+                        strandColors[0],
+                        5.2 * unit
+                    );
+
+                    addSphere(
+                        b,
+                        strandColors[1],
+                        5.2 * unit
+                    );
+
+                    addSphere(
+                        mix(a, b, 0.30),
+                        baseColors[colorIndex],
+                        3.2 * unit
+                    );
+
+                    addSphere(
+                        mix(a, b, 0.70),
+                        baseColors[complementaryIndex],
+                        3.2 * unit
+                    );
+
+                }
+
+                // Sort objects from back to front
+
+                objects.sort((a, b) => a.z - b.z);
+
+                // Render depth, lighting and perspective
+
+                for (const object of objects) {
+
+                    const depth =
+                        (object.z / radius + 1) / 2;
+
+                    const brightness =
+                        0.32 + depth * 0.68;
+
+                    if (object.type === "line") {
+
+                        const a = project(object.a);
+                        const b = project(object.b);
+
+                        ctx.beginPath();
+
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+
+                        ctx.strokeStyle = rgba(
+                            object.color,
+                            brightness * object.opacity
+                        );
+
+                        ctx.lineWidth =
+                            object.thickness *
+                            (0.75 + depth * 0.35);
+
+                        ctx.lineCap = "round";
+                        ctx.stroke();
+
+                    } else {
+
+                        const p = project(object.point);
+
+                        const size =
+                            object.size *
+                            p.scale *
+                            (0.78 + depth * 0.35);
+
+                        // Soft glow on foreground molecules
+
+                        if (depth > 0.65) {
+
+                            const glow = ctx.createRadialGradient(
+                                p.x, p.y, 0,
+                                p.x, p.y, size * 3
+                            );
+
+                            glow.addColorStop(
+                                0,
+                                rgba(object.color, 0.2)
+                            );
+
+                            glow.addColorStop(
+                                1,
+                                rgba(object.color, 0)
+                            );
+
+                            ctx.fillStyle = glow;
+
+                            ctx.beginPath();
+
+                            ctx.arc(
+                                p.x,
+                                p.y,
+                                size * 3,
+                                0,
+                                Math.PI * 2
+                            );
+
+                            ctx.fill();
+
+                        }
+
+                        // Shaded molecular spheres
+
+                        const gradient = ctx.createRadialGradient(
+
+                            p.x - size * 0.3,
+                            p.y - size * 0.35,
+                            size * 0.05,
+
+                            p.x,
+                            p.y,
+                            size
+
+                        );
+
+                        gradient.addColorStop(
+                            0,
+                            `rgba(220, 255, 255,
+                            ${brightness})`
+                        );
+
+                        gradient.addColorStop(
+                            0.38,
+                            rgba(object.color, brightness)
+                        );
+
+                        gradient.addColorStop(
+                            1,
+                            rgba(object.color, brightness * 0.42)
+                        );
+
+                        ctx.beginPath();
+
+                        ctx.arc(
+                            p.x,
+                            p.y,
+                            size,
+                            0,
+                            Math.PI * 2
+                        );
+
+                        ctx.fillStyle = gradient;
+                        ctx.fill();
+
+                    }
+
+                }
+
+            }
+
+            function animate(time) {
+
+                frameId = null;
+
+                if (paused || !visible || document.hidden) {
+                    lastTime = null;
+                    return;
+                }
+
+                if (lastTime !== null) {
+
+                    const delta = Math.min(
+                        (time - lastTime) / 1000,
+                        0.05
+                    );
+
+                    rotation += rotationSpeed * delta;
+
+                }
+
+                lastTime = time;
+
+                drawDNA();
+
+                frameId = requestAnimationFrame(animate);
+
+            }
+
+            function updateAnimation() {
+
+                toggle.textContent = paused
+                    ? "Play animation"
+                    : "Pause animation";
+
+                if (frameId !== null) {
+
+                    cancelAnimationFrame(frameId);
+                    frameId = null;
+
+                }
+
+                lastTime = null;
+
+                if (!paused && visible && !document.hidden) {
+
+                    frameId = requestAnimationFrame(animate);
+
+                } else {
+
+                    drawDNA();
+
+                }
+
+            }
+
+            // Pause and resume button
+
+            toggle.addEventListener("click", () => {
+
+                paused = !paused;
+                updateAnimation();
+
+            });
+
+            // Automatically pause when off screen
+
+            if ("IntersectionObserver" in window) {
+
+                const observer = new IntersectionObserver(
+                    entries => {
+
+                        visible = entries[0].isIntersecting;
+                        updateAnimation();
+
+                    },
+                    { threshold: 0.01 }
+                );
+
+                observer.observe(canvas);
+
+            }
+
+            // Respect accessibility preferences
+
+            motionPreference.addEventListener("change", event => {
+
+                paused = event.matches;
+                updateAnimation();
+
+            });
+
+            // Automatically pause in background tabs
+
+            document.addEventListener(
+                "visibilitychange",
+                updateAnimation
+            );
+
+            // Adapt to different screen sizes
+
+            if ("ResizeObserver" in window) {
+
+                const resizeObserver = new ResizeObserver(
+                    resizeCanvas
+                );
+
+                resizeObserver.observe(canvas);
+
+            } else {
+
+                window.addEventListener("resize", resizeCanvas);
+
+            }
+
+            resizeCanvas();
+            updateAnimation();
+
+        })();
+
+    </script>
 
 </body>
 
